@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+
+{% block title %}Reporte de Productos{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📦 Reporte de Productos</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in productos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.precio }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>{{ p.descripcion }}</td>
+            <td>
+                {% if p.estado %}
+                    Activo
+                {% else %}
+                    Inactivo
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Botones -->
+<div class="mt-4 no-print">
+    <button onclick="window.print()" class="btn btn-primary">🖨️ Imprimir</button>
+    <a href="/" class="btn btn-secondary">🏠 Inicio</a>
+</div>
+{% endblock %}
